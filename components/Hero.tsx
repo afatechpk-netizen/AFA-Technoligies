@@ -170,7 +170,7 @@ export default function Hero() {
 
           <div className="hero-cta">
             <a className="btn-talk" href="#contact">
-              Get Sales Team Blueprint <span>&rarr;</span>
+              Book a Consultation <span>&rarr;</span>
             </a>
             <a className="btn-explore" href="#solutions">
               How We Sell For You
