@@ -4187,9 +4187,11 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 .sf-desc {
-  font-size: 0.95rem;
+  font-family: var(--body);
+  font-size: 0.98rem;
+  font-weight: 500;
   line-height: 1.65;
-  color: #2F5473;
+  color: var(--ink);
   max-width: 22rem;
   margin: 0;
 }
@@ -4223,14 +4225,16 @@ ul{margin:0;padding:0;list-style:none}
 }
 .sf-nav li { margin-bottom: 11px; }
 .sf-nav a {
-  color: #2F5473;
+  font-family: var(--body);
+  color: var(--ink);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  font-weight: 500;
   transition: color 0.2s, transform 0.2s;
   display: inline-block;
 }
 .sf-nav a:hover {
-  color: #254967;
+  color: var(--blue-500);
   transform: translateX(3px);
 }
 
@@ -4265,14 +4269,16 @@ ul{margin:0;padding:0;list-style:none}
 }
 .sf-value {
   display: block;
-  color: #2F5473;
+  font-family: var(--body);
+  color: var(--ink);
   text-decoration: none;
-  font-size: 0.93rem;
+  font-size: 0.98rem;
+  font-weight: 500;
   line-height: 1.4;
   transition: color 0.2s;
   word-break: break-all;
 }
-.sf-value:hover { color: #254967; }
+.sf-value:hover { color: var(--blue-500); }
 
 /* Social */
 .sf-social-block {
