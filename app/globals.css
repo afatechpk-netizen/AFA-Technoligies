@@ -365,12 +365,12 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- Distinct Partner Logos Cyber Ecosystem Bar ---------- */
 .partners-bar {
-  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 189, 242, 0.12) 0%, transparent 60%),
-              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(77, 121, 255, 0.08) 0%, transparent 50%),
-              linear-gradient(175deg, #061324 0%, var(--navy-800) 50%, #07172c 100%);
-  background-image: radial-gradient(rgba(0, 189, 242, 0.13) 1px, transparent 1px),
-                    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 189, 242, 0.12) 0%, transparent 60%),
-                    linear-gradient(175deg, #061324 0%, var(--navy-800) 50%, #07172c 100%);
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 189, 242, 0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(77, 121, 255, 0.04) 0%, transparent 50%),
+              linear-gradient(175deg, #040c18 0%, #071528 50%, #050e1c 100%);
+  background-image: radial-gradient(rgba(0, 189, 242, 0.07) 1px, transparent 1px),
+                    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 189, 242, 0.06) 0%, transparent 60%),
+                    linear-gradient(175deg, #040c18 0%, #071528 50%, #050e1c 100%);
   background-size: 26px 26px, 100% 100%, 100% 100%;
   color: #ffffff;
   padding-block: clamp(40px, 4.8vw, 58px);
@@ -432,7 +432,7 @@ ul{margin:0;padding:0;list-style:none}
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.9;
+  opacity: 0.48;
   overflow: visible;
 }
 
@@ -459,23 +459,23 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 .hud-layer--outer-cw {
-  animation: hudSpinClockwise 55s linear infinite;
+  animation: hudSpinClockwise 95s linear infinite;
 }
 
 .hud-layer--ticks-ccw {
-  animation: hudSpinCounterClockwise 38s linear infinite;
+  animation: hudSpinCounterClockwise 68s linear infinite;
 }
 
 .hud-layer--middle-cw {
-  animation: hudSpinClockwise 26s linear infinite;
+  animation: hudSpinClockwise 48s linear infinite;
 }
 
 .hud-layer--inner-ccw {
-  animation: hudSpinCounterClockwise 18s linear infinite;
+  animation: hudSpinCounterClockwise 34s linear infinite;
 }
 
 .hud-layer--core-cw {
-  animation: hudSpinClockwise 12s linear infinite;
+  animation: hudSpinClockwise 24s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -890,8 +890,10 @@ ul{margin:0;padding:0;list-style:none}
 .proof .metric span{display:block;margin-top:10px;color:#a4c4db;font-size:.98rem;max-width:15rem;line-height:1.5}
 
 /* ---------- Eyebrow Badge ---------- */
-.eyebrow-badge{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--blue-500);background:rgba(0,122,255,0.08);border:1px solid rgba(0,122,255,0.18);padding:6px 14px;border-radius:999px;margin-bottom:16px;letter-spacing:.02em}
+.eyebrow-badge{display:inline-flex;align-items:center;gap:8px;font-size:.94rem;font-weight:700;color:var(--blue-500);background:rgba(0,122,255,0.08);border:1px solid rgba(0,122,255,0.2);padding:7px 16px;border-radius:999px;margin-bottom:16px;letter-spacing:.02em}
 .eyebrow-badge svg{color:var(--blue-500);flex:none}
+.eyebrow-badge--dark{color:var(--cyan);background:rgba(10,212,255,0.12);border-color:rgba(10,212,255,0.3)}
+.eyebrow-badge--dark svg{color:var(--cyan)}
 
 /* ---------- Modern Model Comparison Battle-Cards ---------- */
 .battle-container{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.5vw,44px);position:relative;margin-top:clamp(32px,4vw,52px);align-items:stretch}
@@ -938,9 +940,11 @@ ul{margin:0;padding:0;list-style:none}
 .battle-banner__perk{display:inline-flex;align-items:center;gap:6px;font-size:0.92rem;font-weight:600;color:var(--blue-500)}
 .battle-banner__action .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;font-size:1.02rem;box-shadow:0 4px 18px rgba(0,122,255,0.3)}
 
-@media (max-width:900px){
-  .battle-container{grid-template-columns:1fr;gap:32px}
-  .battle-vs-badge{position:relative;left:auto;top:auto;transform:none;margin:-10px auto}
+@media (max-width:1024px){
+  .battle-container{grid-template-columns:minmax(0,1fr);gap:24px}
+  .battle-card--traditional{order:1}
+  .battle-vs-badge{order:2;position:relative;left:auto;top:auto;transform:none;margin:-6px auto}
+  .battle-card--afa{order:3}
   .battle-banner{flex-direction:column;align-items:flex-start}
   .battle-banner__action{width:100%}
   .battle-banner__action .btn{width:100%;justify-content:center}
@@ -961,7 +965,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- Solutions ---------- */
 .pods{border-top:1px solid var(--line)}
-.pod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,190px);gap:clamp(16px,2.5vw,32px);padding:clamp(28px,3.5vw,46px) 0 clamp(28px,3.5vw,46px) clamp(20px,3vw,36px);border-bottom:1px solid var(--line);position:relative;align-items:center}
+.pod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(16px,2.5vw,32px);padding:clamp(28px,3.5vw,46px) 0 clamp(28px,3.5vw,46px) clamp(20px,3vw,36px);border-bottom:1px solid var(--line);position:relative;align-items:center}
 .pod::before{content:"";position:absolute;left:0;top:clamp(30px,4vw,52px);bottom:clamp(30px,4vw,52px);width:4px;border-radius:4px;background:var(--pod-c)}
 .pod:nth-child(1){--pod-c:var(--navy-700)}
 .pod:nth-child(2){--pod-c:var(--blue-500)}
@@ -1112,8 +1116,8 @@ ul{margin:0;padding:0;list-style:none}
 
 .accel-tablist-vertical .accel-tab-pill {
   appearance: none;
-  border: 1.5px solid transparent;
-  background: #f8fafc;
+  border: 1.5px solid rgba(37, 99, 235, 0.25);
+  background: #edf5ff;
   padding: 16px 18px;
   border-radius: 18px;
   display: flex;
@@ -1122,19 +1126,20 @@ ul{margin:0;padding:0;list-style:none}
   font-family: var(--body);
   font-size: 0.94rem;
   font-weight: 600;
-  color: #334155;
+  color: #0f172a;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   width: 100%;
   min-height: 72px;
   box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
 }
 
 .accel-tablist-vertical .accel-tab-pill:hover {
-  background: #edf5ff;
-  border-color: rgba(37, 99, 235, 0.25);
+  background: #e2efff;
+  border-color: rgba(37, 99, 235, 0.4);
   transform: translateX(3px);
-  color: #0f172a;
+  color: #0c2b52;
 }
 
 .accel-tablist-vertical .accel-tab-pill.is-active,
@@ -2037,6 +2042,23 @@ ul{margin:0;padding:0;list-style:none}
 .axis{display:grid;grid-template-columns:86px 1fr;gap:14px;margin-top:6px;font-size:.78rem;color:#7f9cb2}
 .axis div{display:flex;justify-content:space-between}
 .cover small{display:block;margin-top:18px;color:#7f9cb2;font-size:.8rem;line-height:1.5}
+.tz-coverage-list{margin-top:22px;display:grid;gap:12px}
+.tz-region-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(139,229,251,0.16);transition:border-color .2s ease,background .2s ease}
+.tz-region-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(10,212,255,0.35)}
+.tz-region-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tz-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tz-dot--apac{background:var(--azure);box-shadow:0 0 10px var(--azure)}
+.tz-dot--emea{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.tz-dot--us{background:#34d399;box-shadow:0 0 10px #34d399}
+.tz-region-left b{display:block;font-size:.96rem;font-weight:700;color:#ffffff;line-height:1.25}
+.tz-region-left span{display:block;font-size:.8rem;color:#9bb8ce;margin-top:2px}
+.tz-region-right{text-align:right;flex-shrink:0}
+.tz-hours{display:block;font-size:.88rem;font-weight:700;color:#ffffff;white-space:nowrap}
+.tz-tag{display:inline-block;margin-top:3px;font-size:.72rem;font-weight:600;color:var(--cyan);background:rgba(10,212,255,0.12);border:1px solid rgba(10,212,255,0.24);padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media (max-width:480px){
+  .tz-region-card{flex-direction:column;align-items:flex-start;gap:8px}
+  .tz-region-right{text-align:left}
+}
 
 /* ---------- About ---------- */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}

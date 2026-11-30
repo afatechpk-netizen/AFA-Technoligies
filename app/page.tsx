@@ -2,7 +2,7 @@ import React from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import HeroPillars from "@/components/HeroPillars";
-import Proof from "@/components/Proof";
+import Proof, { ProofMetrics } from "@/components/Proof";
 import Advantage from "@/components/Advantage";
 import Solutions from "@/components/Solutions";
 import Process from "@/components/Process";
@@ -22,6 +22,8 @@ export default function Home() {
         <HeroPillars />
         <Proof />
         <ClientImpact />
+        <ProofMetrics />
+        <ProofMetrics />
         <Solutions />
         <Process />
         <Advantage />

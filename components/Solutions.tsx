@@ -1,11 +1,18 @@
 import React from "react";
-import Image from "next/image";
 
 export default function Solutions() {
   return (
     <section className="section" id="solutions">
       <div className="wrap">
         <div className="section-head reveal-slide-up">
+          <div className="eyebrow-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+            <span>Solutions</span>
+          </div>
           <h2>Modular revenue pods built for your growth stage.</h2>
           <p>
             Whether you need top-of-funnel pipeline velocity or end-to-end deal
@@ -35,15 +42,6 @@ export default function Solutions() {
               <li>LinkedIn outreach</li>
               <li>Multi-channel sequences</li>
             </ul>
-            <div className="pod-thumb">
-              <Image
-                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80"
-                alt="Dedicated SDR conducting outbound sales prospecting and appointment setting on laptop"
-                width={400}
-                height={300}
-                loading="lazy"
-              />
-            </div>
           </article>
 
           <article className="pod">
@@ -68,15 +66,6 @@ export default function Solutions() {
               <li>Proposal and negotiation</li>
               <li>Deal closing</li>
             </ul>
-            <div className="pod-thumb">
-              <Image
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
-                alt="Enterprise Account Executive closing B2B software deals and presenting demos on laptop"
-                width={400}
-                height={300}
-                loading="lazy"
-              />
-            </div>
           </article>
 
           <article className="pod">
@@ -101,15 +90,6 @@ export default function Solutions() {
               <li>Sequence automation</li>
               <li>Live reporting dashboards</li>
             </ul>
-            <div className="pod-thumb">
-              <Image
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
-                alt="RevOps engineer analyzing CRM workflows, analytics and outbound deliverability on laptop"
-                width={400}
-                height={300}
-                loading="lazy"
-              />
-            </div>
           </article>
         </div>
         <div className="pods-foot">

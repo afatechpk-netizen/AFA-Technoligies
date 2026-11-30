@@ -30,8 +30,6 @@ export default function Advantage() {
         </div>
 
         <div className="battle-container">
-          <div className="battle-vs-badge reveal-scale" aria-hidden="true">VS</div>
-
           {/* Traditional In-House Card */}
           <div className="battle-card battle-card--traditional reveal-slide-left">
             <div className="battle-card__header">
@@ -161,6 +159,8 @@ export default function Advantage() {
               </div>
             </div>
           </div>
+
+          <div className="battle-vs-badge reveal-scale" aria-hidden="true">VS</div>
 
           {/* AFA Revenue Pod Card */}
           <div className="battle-card battle-card--afa reveal-slide-right">

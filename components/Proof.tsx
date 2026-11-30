@@ -219,34 +219,15 @@ export default function Proof() {
               {partners.map((p, idx) => renderCyberCard(p, "p3", idx))}
             </ul>
           </div>
-
-          {/* Enterprise Capabilities Ticker Ribbon */}
-          <div className="partners-live-capabilities reveal-slide-up">
-            <div className="cap-pill">
-              <span className="cap-icon">⚡</span>
-              <span>14-Day Rapid Ramp SLA</span>
-            </div>
-            <span className="cap-sep">•</span>
-            <div className="cap-pill">
-              <span className="cap-icon">🛡️</span>
-              <span>Zero-Trust Enterprise Compliance</span>
-            </div>
-            <span className="cap-sep">•</span>
-            <div className="cap-pill">
-              <span className="cap-icon">🌐</span>
-              <span>Multi-Market Outbound Motion</span>
-            </div>
-            <span className="cap-sep">•</span>
-            <div className="cap-pill">
-              <span className="cap-icon">🎯</span>
-              <span>Pre-Qualified C-Suite Discovery</span>
-            </div>
-          </div>
         </div>
       </section>
+    </>
+  );
+}
 
-      {/* 2. Key Metrics Bento Deck Section */}
-      <section className="proof-metrics-section" id="metrics" aria-label="Key delivery metrics and SLA">
+export function ProofMetrics() {
+  return (
+    <section className="proof-metrics-section" id="metrics" aria-label="Key delivery metrics and SLA">
         <div className="wrap">
           {/* Modern Bento Metric Cards Layout */}
           <div className="metrics-deck reveal reveal-stagger">
@@ -343,6 +324,5 @@ export default function Proof() {
           </div>
         </div>
       </section>
-    </>
   );
 }

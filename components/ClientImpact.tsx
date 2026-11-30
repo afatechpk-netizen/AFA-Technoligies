@@ -575,7 +575,7 @@ export default function ClientImpact() {
             >
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
             </svg>
-            <span>Verified Customer Results</span>
+            <span>Client Impact</span>
           </div>
           <h2>
             Real partners. <span className="text-highlight-blue">Real pipeline.</span> Real results.

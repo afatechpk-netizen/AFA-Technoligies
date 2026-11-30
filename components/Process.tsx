@@ -11,7 +11,7 @@ export default function Process() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
-            <span>14-Day Deployment Sprint</span>
+            <span>How It Works</span>
           </div>
           <h2>From kickoff to qualified meetings in 14 days.</h2>
           <p>
@@ -114,28 +114,6 @@ export default function Process() {
               </div>
             </li>
           </ol>
-        </div>
-
-        {/* Clean Professional CTA Box */}
-        <div className="process-cta-wrap reveal-slide-up">
-          <div className="process-cta-box">
-            <div className="process-cta-text">
-              <h4>Ready to skip months of sales recruitment?</h4>
-              <p>Deploy your dedicated AFA commercial sales pod in under two weeks.</p>
-            </div>
-            <div className="process-cta-action">
-              <a className="btn btn--navy" href="#contact">
-                <span>Start your 14-day launch</span>
-              </a>
-            </div>
-          </div>
-          <div className="process-guarantee-ribbon">
-            <span>⚡ 14-Day Rapid SLA</span>
-            <span className="guarantee-sep">•</span>
-            <span>🛡️ Zero-Trust Enterprise Security</span>
-            <span className="guarantee-sep">•</span>
-            <span>🤝 Pre-Qualified Enterprise Meetings</span>
-          </div>
         </div>
 
         {/* Process Visual Banner */}

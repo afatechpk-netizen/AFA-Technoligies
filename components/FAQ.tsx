@@ -5,6 +5,14 @@ export default function FAQ() {
     <section className="section" id="faq">
       <div className="wrap">
         <div className="section-head reveal-slide-up">
+          <div className="eyebrow-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>FAQ</span>
+          </div>
           <h2>Questions? We&apos;ve got answers.</h2>
         </div>
         <div className="faq reveal reveal-stagger">

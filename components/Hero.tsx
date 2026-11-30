@@ -176,51 +176,6 @@ export default function Hero() {
               How We Sell For You
             </a>
           </div>
-
-          <ul className="proof-list">
-            <li>
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 10.5l4 4 8-9" />
-              </svg>
-              We sell your products for you (Dedicated Sales Pods)
-            </li>
-            <li>
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 10.5l4 4 8-9" />
-              </svg>
-              Direct C-suite buyer access &amp; qualified enterprise meetings
-            </li>
-            <li>
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 10.5l4 4 8-9" />
-              </svg>
-              Live in 14 days &bull; Zero in-house hiring overhead
-            </li>
-          </ul>
         </div>
 
         {/* Right Side: Clear 4-Step Sales Engine Interactive Card */}

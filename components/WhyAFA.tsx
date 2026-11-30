@@ -174,6 +174,14 @@ export default function WhyAFA() {
       <div className="wrap why">
         <div className="reveal-slide-left">
           <div className="section-head">
+            <div className="eyebrow-badge eyebrow-badge--dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Why AFA Technologies</span>
+            </div>
             <h2 style={{ color: "#fff" }}>
               Global standards. Unmatched capital efficiency.
             </h2>
@@ -271,52 +279,55 @@ export default function WhyAFA() {
         <aside className="cover reveal-slide-right" aria-label="Time-zone coverage">
           <h3>One team, three business days covered</h3>
           <p>
-            Regional business hours (9 to 6) shown against a 24-hour day in
-            Pakistan time.
+            Your dedicated sales pod works live during your buyers&apos; local
+            business hours across every major region.
           </p>
-          <div className="cover-grid">
-            <div className="cover-row">
-              <span>APAC</span>
-              <div className="track">
-                <div
-                  className="bar b-apac"
-                  style={{ left: "25%", width: "37.5%" }}
-                ></div>
+          <div className="tz-coverage-list">
+            <div className="tz-region-card">
+              <div className="tz-region-left">
+                <span className="tz-dot tz-dot--apac" aria-hidden="true" />
+                <div>
+                  <b>APAC (Asia-Pacific)</b>
+                  <span>Singapore, UAE &amp; Australia</span>
+                </div>
+              </div>
+              <div className="tz-region-right">
+                <span className="tz-hours">9:00 AM &ndash; 6:00 PM</span>
+                <span className="tz-tag">Local Buyer Hours</span>
               </div>
             </div>
-            <div className="cover-row">
-              <span>EMEA</span>
-              <div className="track">
-                <div className="bar" style={{ left: "54.17%", width: "37.5%" }}></div>
+
+            <div className="tz-region-card">
+              <div className="tz-region-left">
+                <span className="tz-dot tz-dot--emea" aria-hidden="true" />
+                <div>
+                  <b>EMEA (UK &amp; Europe)</b>
+                  <span>London, Berlin &amp; DACH</span>
+                </div>
+              </div>
+              <div className="tz-region-right">
+                <span className="tz-hours">9:00 AM &ndash; 6:00 PM</span>
+                <span className="tz-tag">GMT / CET Overlap</span>
               </div>
             </div>
-            <div className="cover-row">
-              <span>US East</span>
-              <div className="track">
-                <div
-                  className="bar b-us"
-                  style={{ left: "79.17%", width: "20.83%" }}
-                ></div>
-                <div
-                  className="bar b-us"
-                  style={{ left: 0, width: "16.67%" }}
-                ></div>
+
+            <div className="tz-region-card">
+              <div className="tz-region-left">
+                <span className="tz-dot tz-dot--us" aria-hidden="true" />
+                <div>
+                  <b>North America (US &amp; Canada)</b>
+                  <span>New York, Austin &amp; Toronto</span>
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="axis">
-            <span></span>
-            <div>
-              <span>00:00</span>
-              <span>06:00</span>
-              <span>12:00</span>
-              <span>18:00</span>
-              <span>24:00</span>
+              <div className="tz-region-right">
+                <span className="tz-hours">9:00 AM &ndash; 6:00 PM</span>
+                <span className="tz-tag">EST / CST Overlap</span>
+              </div>
             </div>
           </div>
           <small>
-            Approximate, based on standard time. Pods can be scheduled around the
-            hours your buyers are online.
+            Dedicated shifts are synchronized to your exact target market so
+            prospects always get same-day responses.
           </small>
           <div className="why-media-card">
             <Image

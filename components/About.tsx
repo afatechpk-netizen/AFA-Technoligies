@@ -6,6 +6,14 @@ export default function About() {
     <section className="section section--mist" id="about">
       <div className="wrap about">
         <div className="reveal-slide-left">
+          <div className="eyebrow-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>About</span>
+          </div>
           <h2>Your outsourced revenue engine, built to scale with you.</h2>
           <p className="body">
             AFA Technologies is a B2B Sales-as-a-Service company that builds,
