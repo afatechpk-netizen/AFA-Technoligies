@@ -23,7 +23,6 @@ export default function Home() {
         <Proof />
         <ClientImpact />
         <ProofMetrics />
-        <ProofMetrics />
         <Solutions />
         <Process />
         <Advantage />
