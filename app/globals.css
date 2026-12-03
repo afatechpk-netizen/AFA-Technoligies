@@ -5258,3 +5258,149 @@ img, video, canvas, svg { max-width: 100%; }
   .svc-l6-index { padding: 8px 18px; }
   .svc-l10-card { flex: 0 0 280px; }
 }
+
+/* ── Dark Blue + Particles Theme Overrides for All 10 Service Layouts ── */
+.svc-navy-section {
+  background: linear-gradient(155deg, #071933 0%, var(--navy-800) 55%, #0c2f5e 100%);
+  color: #e8f1f8;
+}
+.svc-wrap {
+  position: relative;
+  z-index: 2;
+}
+.svc-navy-section .svc-switcher-bar {
+  background: rgba(8, 25, 51, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(10, 212, 255, 0.24);
+  box-shadow: 0 12px 32px -10px rgba(2, 10, 24, 0.6);
+}
+.svc-navy-section .svc-switch-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(139, 229, 251, 0.2);
+  color: #cfe2f2;
+}
+.svc-navy-section .svc-switch-btn:hover {
+  border-color: var(--cyan);
+  color: #ffffff;
+}
+.svc-navy-section .svc-switch-btn.is-active {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--blue-500) 100%);
+  color: var(--navy-900);
+  font-weight: 700;
+}
+.svc-navy-section .svc-check {
+  color: var(--cyan);
+}
+
+/* Shared Dark Frosted Card Surface for Styles 1–10 */
+.svc-navy-section .svc-l1-card,
+.svc-navy-section .svc-l2-panel,
+.svc-navy-section .svc-l4-row,
+.svc-navy-section .svc-l5-card,
+.svc-navy-section .svc-l6-index,
+.svc-navy-section .svc-l7-col--light,
+.svc-navy-section .svc-l8-row,
+.svc-navy-section .svc-l9-card,
+.svc-navy-section .svc-l10-card {
+  background: rgba(8, 26, 52, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(10, 212, 255, 0.22);
+  color: #e8f1f8;
+}
+.svc-navy-section .svc-l1-card h3,
+.svc-navy-section .svc-l2-panel-head h3,
+.svc-navy-section .svc-l4-left strong,
+.svc-navy-section .svc-l5-card h4,
+.svc-navy-section .svc-l6-title h3,
+.svc-navy-section .svc-l7-col--light .svc-l7-head h3,
+.svc-navy-section .svc-l7-col--light .svc-l7-item h4,
+.svc-navy-section .svc-l8-meta h3,
+.svc-navy-section .svc-l9-card h3,
+.svc-navy-section .svc-l10-card-body h3 {
+  color: #ffffff;
+}
+.svc-navy-section .svc-l1-tag,
+.svc-navy-section .svc-l2-panel-head p,
+.svc-navy-section .svc-l4-left small,
+.svc-navy-section .svc-l6-title p,
+.svc-navy-section .svc-l8-meta p,
+.svc-navy-section .svc-l9-card li,
+.svc-navy-section .svc-l10-card-body li,
+.svc-navy-section .svc-l10-controls span {
+  color: #a9c3d6;
+}
+.svc-navy-section .svc-l1-num,
+.svc-navy-section .svc-l5-num {
+  color: var(--cyan);
+}
+.svc-navy-section .svc-l1-icon,
+.svc-navy-section .svc-l5-icon,
+.svc-navy-section .svc-l8-icon {
+  background: rgba(10, 212, 255, 0.14);
+  color: var(--cyan);
+}
+.svc-navy-section .svc-l1-list li,
+.svc-navy-section .svc-l2-item-card,
+.svc-navy-section .svc-l7-col--light .svc-l7-tags span,
+.svc-navy-section .svc-l8-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(139, 229, 251, 0.22);
+  color: #e2f1fc;
+}
+.svc-navy-section .svc-l2-tab {
+  background: rgba(8, 26, 52, 0.68);
+  border-color: rgba(139, 229, 251, 0.2);
+  color: #d3e3ef;
+}
+.svc-navy-section .svc-l2-tab.is-active {
+  background: linear-gradient(135deg, rgba(10, 212, 255, 0.2) 0%, rgba(2, 152, 235, 0.26) 100%);
+  border-color: var(--cyan);
+  color: #ffffff;
+}
+.svc-navy-section .svc-l2-badge,
+.svc-navy-section .svc-l4-count {
+  background: rgba(10, 212, 255, 0.14);
+  color: var(--cyan);
+}
+.svc-navy-section .svc-l2-foot .btn--navy,
+.svc-navy-section .svc-l5-aside .btn--navy {
+  background: var(--cyan);
+  color: var(--navy-900);
+}
+.svc-navy-section .svc-l3-dark-wrap {
+  background: rgba(6, 20, 40, 0.55);
+}
+.svc-navy-section .svc-l4-num {
+  background: rgba(10, 212, 255, 0.14);
+  color: var(--cyan);
+}
+.svc-navy-section .svc-l4-chevron {
+  color: var(--cyan);
+}
+.svc-navy-section .svc-l4-body li,
+.svc-navy-section .svc-l5-card li,
+.svc-navy-section .svc-l6-list li {
+  color: #d6e8f6;
+}
+.svc-navy-section .svc-l5-aside {
+  background: rgba(6, 20, 40, 0.85);
+  border: 1px solid rgba(10, 212, 255, 0.28);
+}
+.svc-navy-section .svc-l6-row {
+  border-bottom-color: rgba(139, 229, 251, 0.16);
+}
+.svc-navy-section .svc-l6-num,
+.svc-navy-section .svc-l9-dot {
+  color: var(--cyan);
+  background: transparent;
+}
+.svc-navy-section .svc-l9-dot {
+  background: var(--cyan);
+}
+.svc-navy-section .svc-l10-btns button {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(10, 212, 255, 0.3);
+  color: var(--cyan);
+}
