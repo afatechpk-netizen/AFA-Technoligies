@@ -125,6 +125,11 @@ const layoutOptions = [
   { id: 8, name: "8. Compact Pill-Chip Catalog" },
   { id: 9, name: "9. Icon Medallion Grid" },
   { id: 10, name: "10. Horizontal Carousel Deck" },
+  { id: 11, name: "11. Vercel Asymmetric Bento" },
+  { id: 12, name: "12. Linear Command Blueprint" },
+  { id: 13, name: "13. Stripe Capability Matrix" },
+  { id: 14, name: "14. Swiss Architectural Grid" },
+  { id: 15, name: "15. Filterable Service Explorer" },
 ];
 
 function ServiceIcon({ index }: { index: number }) {
@@ -144,6 +149,9 @@ export default function ServicesShowcase() {
   const [selectedLayout, setSelectedLayout] = useState<number>(1);
   const [activeTab, setActiveTab] = useState<number>(0);
   const [openAccordion, setOpenAccordion] = useState<number>(0);
+  const [cmdIdx, setCmdIdx] = useState<number>(0);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [filterGroup, setFilterGroup] = useState<"all" | "strategy" | "build" | "ops">("all");
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const scrollCarousel = (dir: -1 | 1) => {
@@ -489,6 +497,226 @@ export default function ServicesShowcase() {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* STYLE 11: Vercel-Inspired Asymmetric Bento */}
+        {selectedLayout === 11 && (
+          <div className="svc-l11-bento">
+            {servicesData.map((s, idx) => {
+              const isWide = idx === 1 || idx === 3 || idx === 6;
+              return (
+                <article
+                  key={s.id}
+                  className={`svc-l11-card ${isWide ? "svc-l11-card--wide" : ""}`}
+                >
+                  <div className="svc-l11-meta">
+                    <span className="svc-l11-fig">FIG {s.num}</span>
+                    <span className="svc-l11-status">
+                      <span className="svc-l11-dot" /> Enterprise Ready
+                    </span>
+                  </div>
+                  <div className="svc-l11-head">
+                    <span className="svc-l11-icon"><ServiceIcon index={idx} /></span>
+                    <h3>{s.title}</h3>
+                  </div>
+                  <p className="svc-l11-desc">{s.tagline}</p>
+                  <div className="svc-l11-chips">
+                    {s.items.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* STYLE 12: Linear-Inspired Command Blueprint */}
+        {selectedLayout === 12 && (
+          <div className="svc-l12-shell">
+            <div className="svc-l12-topbar">
+              <div className="svc-l12-dots" aria-hidden="true">
+                <span /><span /><span />
+              </div>
+              <div className="svc-l12-cmd-tabs" role="tablist" aria-label="Service chapters">
+                {servicesData.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={cmdIdx === idx}
+                    onClick={() => setCmdIdx(idx)}
+                    className={`svc-l12-tab ${cmdIdx === idx ? "is-active" : ""}`}
+                  >
+                    <span>{s.num}</span>
+                    <span>{s.title.split(" ")[0]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="svc-l12-stage" role="tabpanel">
+              <div className="svc-l12-left">
+                <span className="svc-l12-pill">Chapter {servicesData[cmdIdx].num} • AFA Delivery</span>
+                <h3>{servicesData[cmdIdx].title}</h3>
+                <p>{servicesData[cmdIdx].tagline}</p>
+                <div className="svc-l12-kpis">
+                  <div>
+                    <b>14 Days</b>
+                    <span>Kickoff to Launch</span>
+                  </div>
+                  <div>
+                    <b>100%</b>
+                    <span>Dedicated Pod</span>
+                  </div>
+                  <div>
+                    <b>24/5</b>
+                    <span>Global Overlap</span>
+                  </div>
+                </div>
+                <a href="#contact" className="btn btn--navy btn--sm">
+                  Book Consultation &rarr;
+                </a>
+              </div>
+              <div className="svc-l12-right">
+                <div className="svc-l12-right-head">
+                  <span>DELIVERABLES &amp; SCOPE</span>
+                  <span>{servicesData[cmdIdx].items.length} Modules</span>
+                </div>
+                <div className="svc-l12-modules">
+                  {servicesData[cmdIdx].items.map((item, i) => (
+                    <div key={item} className="svc-l12-module">
+                      <span className="svc-l12-mod-idx">0{i + 1}</span>
+                      <span className="svc-l12-mod-name">{item}</span>
+                      <span className="svc-l12-mod-tag">Active</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* STYLE 13: Stripe-Inspired Capability Matrix */}
+        {selectedLayout === 13 && (
+          <div className="svc-l13-matrix-wrap">
+            <div className="svc-l13-matrix">
+              <div className="svc-l13-row svc-l13-row--head">
+                <div>Practice Area</div>
+                <div>Core Capabilities</div>
+                <div>Delivery Model</div>
+              </div>
+              {servicesData.map((s, idx) => (
+                <div key={s.id} className="svc-l13-row">
+                  <div className="svc-l13-practice">
+                    <span className="svc-l13-icon"><ServiceIcon index={idx} /></span>
+                    <div>
+                      <strong>{s.title}</strong>
+                      <small>{s.tagline}</small>
+                    </div>
+                  </div>
+                  <div className="svc-l13-caps">
+                    {s.items.map((item) => (
+                      <span key={item} className="svc-l13-cap">{item}</span>
+                    ))}
+                  </div>
+                  <div className="svc-l13-model">
+                    <span className="svc-l13-badge">✓ Dedicated SLA</span>
+                    <a href="#contact" className="svc-l13-link">Scope &rarr;</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* STYLE 14: Swiss Architectural Hairline Grid */}
+        {selectedLayout === 14 && (
+          <div className="svc-l14-grid">
+            {servicesData.map((s) => (
+              <article key={s.id} className="svc-l14-cell">
+                <div className="svc-l14-num">{s.num}</div>
+                <h3>{s.title}</h3>
+                <p>{s.tagline}</p>
+                <ul>
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <a href="#contact" className="svc-l14-cta">
+                  Explore {s.title} &rarr;
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {/* STYLE 15: Interactive Filterable Service Explorer */}
+        {selectedLayout === 15 && (
+          <div className="svc-l15-explorer">
+            <div className="svc-l15-toolbar">
+              <input
+                type="search"
+                className="svc-l15-search"
+                placeholder="Search services (e.g. AWS, ERP, AI Chatbot, DevOps)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Filter IT and technology services"
+              />
+              <div className="svc-l15-filters">
+                {[
+                  { key: "all", label: "All (7)" },
+                  { key: "strategy", label: "Consulting & AI" },
+                  { key: "build", label: "Software & Cloud" },
+                  { key: "ops", label: "Teams & Managed" },
+                ].map((f) => (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => setFilterGroup(f.key as "all" | "strategy" | "build" | "ops")}
+                    className={`svc-l15-filter-btn ${filterGroup === f.key ? "is-active" : ""}`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="svc-l15-grid">
+              {servicesData
+                .filter((s) => {
+                  const groupMatch =
+                    filterGroup === "all" ||
+                    (filterGroup === "strategy" && (s.id === "it-consulting" || s.id === "ai-transformation")) ||
+                    (filterGroup === "build" && (s.id === "software-dev" || s.id === "cloud-infra" || s.id === "software-implementation")) ||
+                    (filterGroup === "ops" && (s.id === "resource-augmentation" || s.id === "managed-services"));
+                  const q = searchQuery.trim().toLowerCase();
+                  const textMatch =
+                    !q ||
+                    s.title.toLowerCase().includes(q) ||
+                    s.items.some((it) => it.toLowerCase().includes(q));
+                  return groupMatch && textMatch;
+                })
+                .map((s, idx) => (
+                  <article key={s.id} className="svc-l15-card">
+                    <div className="svc-l15-card-head">
+                      <span className="svc-l15-icon"><ServiceIcon index={idx} /></span>
+                      <div>
+                        <span className="svc-l15-num">{s.num}</span>
+                        <h3>{s.title}</h3>
+                      </div>
+                    </div>
+                    <p>{s.tagline}</p>
+                    <ul>
+                      {s.items.map((item) => (
+                        <li key={item}>
+                          <span className="svc-check">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
             </div>
           </div>
         )}

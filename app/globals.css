@@ -5263,3 +5263,225 @@ img, video, canvas, svg { max-width: 100%; }
   .svc-l6-index { padding: 8px 18px; }
   .svc-l10-card { flex: 0 0 280px; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   STYLES 11–15: RESEARCHED MODERN B2B SAAS SERVICE LAYOUTS
+   ══════════════════════════════════════════════════════════════ */
+
+/* Style 11: Vercel-Inspired Asymmetric Bento */
+.svc-l11-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.svc-l11-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  min-width: 0;
+}
+.svc-l11-card:hover {
+  border-color: var(--blue-500);
+  box-shadow: 0 18px 40px -16px rgba(2, 152, 235, 0.22);
+  transform: translateY(-2px);
+}
+.svc-l11-card--wide {
+  grid-column: span 2;
+  background: linear-gradient(155deg, #ffffff 0%, #f5faff 100%);
+}
+.svc-l11-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.svc-l11-fig {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem; font-weight: 700; color: var(--muted); letter-spacing: 0.06em;
+}
+.svc-l11-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.74rem; font-weight: 600; color: #047857;
+}
+.svc-l11-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+.svc-l11-head { display: flex; align-items: center; gap: 12px; }
+.svc-l11-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(2, 152, 235, 0.1); color: var(--blue-600);
+}
+.svc-l11-head h3 { font-size: 1.15rem; color: var(--ink); }
+.svc-l11-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.svc-l11-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.svc-l11-chips span {
+  font-size: 0.8rem; font-weight: 600; color: var(--navy-800);
+  background: var(--mist); border: 1px solid var(--line);
+  padding: 5px 10px; border-radius: 8px;
+}
+
+/* Style 12: Linear-Inspired Command Blueprint */
+.svc-l12-shell {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -16px rgba(10, 37, 74, 0.14);
+}
+.svc-l12-topbar {
+  background: var(--navy-900);
+  padding: 12px 18px;
+  display: flex; align-items: center; gap: 16px;
+  overflow-x: auto;
+}
+.svc-l12-dots { display: flex; gap: 6px; flex-shrink: 0; }
+.svc-l12-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+.svc-l12-dots span:nth-child(1) { background: #ff5f56; }
+.svc-l12-dots span:nth-child(2) { background: #ffbd2e; }
+.svc-l12-dots span:nth-child(3) { background: #27c93f; }
+.svc-l12-cmd-tabs { display: flex; gap: 6px; flex-wrap: nowrap; }
+.svc-l12-tab {
+  appearance: none; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06); color: #b9cfe0;
+  padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--body); font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+}
+.svc-l12-tab.is-active {
+  background: var(--cyan); color: var(--navy-900); border-color: var(--cyan); font-weight: 700;
+}
+.svc-l12-stage {
+  display: grid; grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  gap: 28px; padding: clamp(22px, 3.5vw, 36px); align-items: center;
+}
+.svc-l12-pill {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--blue-600);
+  background: rgba(2, 152, 235, 0.1); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.svc-l12-left h3 { font-size: 1.55rem; color: var(--ink); margin-bottom: 8px; }
+.svc-l12-left p { font-size: 0.94rem; color: var(--muted); margin-bottom: 20px; }
+.svc-l12-kpis {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 20px; padding: 12px; background: var(--mist);
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.svc-l12-kpis b { display: block; font-size: 1.05rem; color: var(--navy-800); }
+.svc-l12-kpis span { display: block; font-size: 0.72rem; color: var(--muted); }
+.svc-l12-right {
+  background: var(--mist); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+}
+.svc-l12-right-head {
+  display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800;
+  color: var(--muted); letter-spacing: 0.06em; margin-bottom: 12px;
+}
+.svc-l12-modules { display: grid; gap: 8px; }
+.svc-l12-module {
+  background: #ffffff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+}
+.svc-l12-mod-idx {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem; font-weight: 700; color: var(--blue-500);
+}
+.svc-l12-mod-name { flex: 1; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.svc-l12-mod-tag {
+  font-size: 0.7rem; font-weight: 700; color: #047857;
+  background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 999px;
+}
+
+/* Style 13: Stripe-Inspired Capability Matrix */
+.svc-l13-matrix-wrap {
+  background: #ffffff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+}
+.svc-l13-row {
+  display: grid; grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.48fr) minmax(0, 0.18fr);
+  gap: 18px; padding: 20px 24px; border-bottom: 1px solid var(--line); align-items: center;
+}
+.svc-l13-row:last-child { border-bottom: none; }
+.svc-l13-row--head {
+  background: var(--mist); font-size: 0.76rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 14px 24px;
+}
+.svc-l13-practice { display: flex; align-items: flex-start; gap: 12px; }
+.svc-l13-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(2, 152, 235, 0.1); color: var(--blue-600);
+}
+.svc-l13-practice strong { display: block; font-size: 1rem; color: var(--ink); }
+.svc-l13-practice small { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+.svc-l13-caps { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-l13-cap {
+  font-size: 0.79rem; font-weight: 600; color: var(--ink);
+  background: var(--mist); border: 1px solid var(--line); padding: 4px 10px; border-radius: 6px;
+}
+.svc-l13-model { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.svc-l13-badge { font-size: 0.76rem; font-weight: 700; color: #047857; }
+.svc-l13-link { font-size: 0.84rem; font-weight: 700; color: var(--blue-600); text-decoration: none; }
+
+/* Style 14: Swiss Architectural Hairline Grid */
+.svc-l14-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: #ffffff;
+}
+.svc-l14-cell {
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 28px 24px; display: flex; flex-direction: column; gap: 10px;
+}
+.svc-l14-num { font-family: var(--display); font-size: 2rem; font-weight: 800; color: rgba(10,37,74,0.14); line-height: 1; }
+.svc-l14-cell h3 { font-size: 1.16rem; color: var(--ink); }
+.svc-l14-cell p { font-size: 0.86rem; color: var(--muted); }
+.svc-l14-cell ul { display: grid; gap: 6px; margin-block: 6px 12px; }
+.svc-l14-cell li { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+.svc-l14-cta { margin-top: auto; font-size: 0.86rem; font-weight: 700; color: var(--blue-600); text-decoration: none; }
+
+/* Style 15: Interactive Filterable Service Explorer */
+.svc-l15-toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding: 14px; background: var(--mist);
+  border: 1px solid var(--line); border-radius: 16px;
+}
+.svc-l15-search {
+  flex: 1 1 260px; padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: #ffffff; font: inherit; font-size: 0.92rem; color: var(--ink);
+}
+.svc-l15-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-l15-filter-btn {
+  appearance: none; border: 1px solid var(--line); background: #ffffff;
+  color: var(--ink); padding: 8px 13px; border-radius: 999px;
+  font-family: var(--body); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.svc-l15-filter-btn.is-active {
+  background: var(--navy-800); color: #ffffff; border-color: var(--navy-800);
+}
+.svc-l15-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.svc-l15-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.svc-l15-card-head { display: flex; align-items: center; gap: 12px; }
+.svc-l15-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(2, 152, 235, 0.1); color: var(--blue-600);
+}
+.svc-l15-num { font-size: 0.74rem; font-weight: 800; color: var(--blue-500); display: block; }
+.svc-l15-card h3 { font-size: 1.08rem; color: var(--ink); }
+.svc-l15-card p { font-size: 0.86rem; color: var(--muted); }
+.svc-l15-card ul { display: grid; gap: 7px; margin-top: 4px; }
+.svc-l15-card li { display: flex; align-items: center; gap: 8px; font-size: 0.87rem; color: var(--ink); }
+
+@media (max-width: 992px) {
+  .svc-l11-bento, .svc-l14-grid, .svc-l15-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-l11-card--wide { grid-column: span 2; }
+  .svc-l12-stage { grid-template-columns: minmax(0, 1fr); }
+  .svc-l13-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .svc-l13-row--head { display: none; }
+  .svc-l13-model { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (max-width: 640px) {
+  .svc-l11-bento, .svc-l14-grid, .svc-l15-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-l11-card--wide { grid-column: span 1; }
+}
