@@ -172,30 +172,30 @@ export default function ServicesShowcase() {
     let height = (canvas.height = section.offsetHeight);
 
     const mouse: { x: number | null; y: number | null } = { x: null, y: null };
-    const count = Math.min(130, Math.max(60, Math.floor((width * height) / 7000)));
+    const count = Math.min(260, Math.max(120, Math.floor((width * height) / 3200)));
     const particles: Particle[] = [];
 
     const colorPalette = [
-      "rgba(0, 225, 255,",
-      "rgba(0, 162, 255,",
-      "rgba(14, 165, 233,",
-      "rgba(6, 214, 160,",
+      "rgba(0, 240, 255,",
+      "rgba(56, 189, 248,",
+      "rgba(10, 212, 255,",
+      "rgba(52, 211, 153,",
     ];
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: Math.random() * 0.8 + 0.9,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        radius: Math.random() * 1.4 + 1.4,
         color: colorPalette[Math.floor(Math.random() * colorPalette.length)],
-        alpha: Math.random() * 0.4 + 0.5,
+        alpha: Math.random() * 0.25 + 0.75,
       });
     }
 
-    const maxLineDist = 95;
-    const maxMouseDist = 135;
+    const maxLineDist = 125;
+    const maxMouseDist = 170;
 
     const render = () => {
       if (!isVisible) {
@@ -204,6 +204,7 @@ export default function ServicesShowcase() {
       }
 
       ctx.clearRect(0, 0, width, height);
+      ctx.shadowBlur = 0;
 
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -211,9 +212,9 @@ export default function ServicesShowcase() {
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxLineDist) {
-            const alpha = (1 - dist / maxLineDist) * 0.28;
-            ctx.strokeStyle = `rgba(0, 215, 255, ${alpha})`;
-            ctx.lineWidth = 0.75;
+            const alpha = (1 - dist / maxLineDist) * 0.42;
+            ctx.strokeStyle = `rgba(0, 225, 255, ${alpha})`;
+            ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -228,9 +229,9 @@ export default function ServicesShowcase() {
           const dy = particles[i].y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxMouseDist) {
-            const alpha = (1 - dist / maxMouseDist) * 0.55;
-            ctx.strokeStyle = `rgba(0, 245, 255, ${alpha})`;
-            ctx.lineWidth = 0.95;
+            const alpha = (1 - dist / maxMouseDist) * 0.75;
+            ctx.strokeStyle = `rgba(0, 250, 255, ${alpha})`;
+            ctx.lineWidth = 1.15;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(mouse.x, mouse.y);
@@ -239,6 +240,8 @@ export default function ServicesShowcase() {
         }
       }
 
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(0, 240, 255, 0.85)";
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         ctx.fillStyle = `${p.color} ${p.alpha})`;
@@ -252,6 +255,7 @@ export default function ServicesShowcase() {
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
       }
+      ctx.shadowBlur = 0;
 
       animId = requestAnimationFrame(render);
     };

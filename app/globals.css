@@ -5303,7 +5303,7 @@ img, video, canvas, svg { max-width: 100%; }
 .svc-navy-section .svc-l8-row,
 .svc-navy-section .svc-l9-card,
 .svc-navy-section .svc-l10-card {
-  background: rgba(8, 26, 52, 0.74);
+  background: rgba(8, 26, 52, 0.58);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-color: rgba(10, 212, 255, 0.22);
