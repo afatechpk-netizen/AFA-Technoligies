@@ -1,16 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  color: string;
-  alpha: number;
-}
+import React, { useState, useRef } from "react";
 
 export interface ServiceCategory {
   num: string;
@@ -155,152 +145,6 @@ export default function ServicesShowcase() {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [openAccordion, setOpenAccordion] = useState<number>(0);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !section) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animId: number;
-    let isVisible = true;
-    let width = (canvas.width = section.offsetWidth);
-    let height = (canvas.height = section.offsetHeight);
-
-    const mouse: { x: number | null; y: number | null } = { x: null, y: null };
-    const count = Math.min(260, Math.max(120, Math.floor((width * height) / 3200)));
-    const particles: Particle[] = [];
-
-    const colorPalette = [
-      "rgba(0, 240, 255,",
-      "rgba(56, 189, 248,",
-      "rgba(10, 212, 255,",
-      "rgba(52, 211, 153,",
-    ];
-
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: (Math.random() - 0.5) * 0.65,
-        radius: Math.random() * 1.4 + 1.4,
-        color: colorPalette[Math.floor(Math.random() * colorPalette.length)],
-        alpha: Math.random() * 0.25 + 0.75,
-      });
-    }
-
-    const maxLineDist = 125;
-    const maxMouseDist = 170;
-
-    const render = () => {
-      if (!isVisible) {
-        animId = requestAnimationFrame(render);
-        return;
-      }
-
-      ctx.clearRect(0, 0, width, height);
-      ctx.shadowBlur = 0;
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxLineDist) {
-            const alpha = (1 - dist / maxLineDist) * 0.42;
-            ctx.strokeStyle = `rgba(0, 225, 255, ${alpha})`;
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      if (mouse.x !== null && mouse.y !== null) {
-        for (let i = 0; i < particles.length; i++) {
-          const dx = particles[i].x - mouse.x;
-          const dy = particles[i].y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxMouseDist) {
-            const alpha = (1 - dist / maxMouseDist) * 0.75;
-            ctx.strokeStyle = `rgba(0, 250, 255, ${alpha})`;
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = "rgba(0, 240, 255, 0.85)";
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        ctx.fillStyle = `${p.color} ${p.alpha})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-      }
-      ctx.shadowBlur = 0;
-
-      animId = requestAnimationFrame(render);
-    };
-
-    const handleResize = () => {
-      if (!section || !canvas) return;
-      width = canvas.width = section.offsetWidth;
-      height = canvas.height = section.offsetHeight;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-        });
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(section);
-    window.addEventListener("resize", handleResize);
-    section.addEventListener("mousemove", handleMouseMove);
-    section.addEventListener("mouseleave", handleMouseLeave);
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", handleResize);
-      section.removeEventListener("mousemove", handleMouseMove);
-      section.removeEventListener("mouseleave", handleMouseLeave);
-      observer.disconnect();
-    };
-  }, []);
 
   const scrollCarousel = (dir: -1 | 1) => {
     if (!carouselRef.current) return;
@@ -308,16 +152,11 @@ export default function ServicesShowcase() {
   };
 
   return (
-    <section
-      className="section section--navy section-why-particles svc-navy-section"
-      id="it-services"
-      ref={sectionRef}
-    >
-      <canvas ref={canvasRef} className="why-particles-canvas" aria-hidden="true" />
-      <div className="wrap svc-wrap">
+    <section className="section svc-white-section" id="it-services">
+      <div className="wrap">
         {/* Section Head */}
         <div className="section-head">
-          <div className="eyebrow-badge eyebrow-badge--dark">
+          <div className="eyebrow-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" />
               <rect x="14" y="3" width="7" height="7" />
@@ -326,9 +165,7 @@ export default function ServicesShowcase() {
             </svg>
             <span>IT &amp; Technology Services</span>
           </div>
-          <h2 style={{ color: "#ffffff" }}>
-            End-to-end technology, cloud, AI &amp; engineering capabilities.
-          </h2>
+          <h2>End-to-end technology, cloud, AI &amp; engineering capabilities.</h2>
           <p>
             Select any of the 10 layout styles below to preview how your 7 core service lines look.
           </p>
