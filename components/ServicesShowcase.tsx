@@ -106,28 +106,7 @@ const servicesData: ServiceCategory[] = [
   },
 ];
 
-const layoutOptions = [
-  { id: 4, name: "4. Executive Accordion Stack" },
-  { id: 5, name: "5. Sticky Sidebar + Cards" },
-  { id: 6, name: "6. Minimalist Editorial Index" },
-  { id: 7, name: "7. Two-Pillar Strategic Split" },
-];
-
-function ServiceIcon({ index }: { index: number }) {
-  const icons = [
-    <svg key="0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>,
-    <svg key="1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
-    <svg key="2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>,
-    <svg key="3" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14a4 4 0 0 1 4 4v2H4v-2a4 4 0 0 1 4-4h8z"/></svg>,
-    <svg key="4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
-    <svg key="5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-    <svg key="6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>,
-  ];
-  return icons[index % icons.length];
-}
-
 export default function ServicesShowcase() {
-  const [selectedLayout, setSelectedLayout] = useState<number>(4);
   const [openAccordion, setOpenAccordion] = useState<number>(0);
 
   return (
@@ -145,166 +124,47 @@ export default function ServicesShowcase() {
             <span>IT &amp; Technology Services</span>
           </div>
           <h2>End-to-end technology, cloud, AI &amp; engineering capabilities.</h2>
-          <p>
-            Select from the 4 layout styles below (Styles 4, 5, 6 &amp; 7) to choose the final design.
-          </p>
         </div>
 
-        {/* 4-Style Preview Switcher */}
-        <div className="svc-switcher-bar" role="tablist" aria-label="Service layout style selector">
-          {layoutOptions.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedLayout === opt.id}
-              onClick={() => setSelectedLayout(opt.id)}
-              className={`svc-switch-btn ${selectedLayout === opt.id ? "is-active" : ""}`}
-            >
-              {opt.name}
-            </button>
-          ))}
-        </div>
-
-        {/* STYLE 4: Executive Accordion Stack */}
-        {selectedLayout === 4 && (
-          <div className="svc-l4-stack">
-            {servicesData.map((s, idx) => {
-              const isOpen = openAccordion === idx;
-              return (
-                <div key={s.id} className={`svc-l4-row ${isOpen ? "is-open" : ""}`}>
-                  <button
-                    type="button"
-                    className="svc-l4-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenAccordion(isOpen ? -1 : idx)}
-                  >
-                    <div className="svc-l4-left">
-                      <span className="svc-l4-num">{s.num}</span>
-                      <div>
-                        <strong>{s.title}</strong>
-                        <small>{s.tagline}</small>
-                      </div>
-                    </div>
-                    <div className="svc-l4-right">
-                      <span className="svc-l4-count">{s.items.length} services</span>
-                      <span className="svc-l4-chevron">{isOpen ? "−" : "+"}</span>
-                    </div>
-                  </button>
-                  {isOpen && (
-                    <div className="svc-l4-body">
-                      <ul>
-                        {s.items.map((item) => (
-                          <li key={item}>
-                            <span className="svc-check">✓</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* STYLE 5: Split Sticky Sidebar + Scrollable Cards */}
-        {selectedLayout === 5 && (
-          <div className="svc-l5-split">
-            <aside className="svc-l5-aside">
-              <span className="svc-l5-eyebrow">Full-Stack Delivery</span>
-              <h3>7 Core Practice Areas</h3>
-              <p>
-                From strategic IT advisory and custom software to 24/7 managed infrastructure and AI automation.
-              </p>
-              <a href="#contact" className="btn btn--navy btn--sm">
-                Request Service Scope &rarr;
-              </a>
-            </aside>
-            <div className="svc-l5-cards">
-              {servicesData.map((s, idx) => (
-                <article key={s.id} className="svc-l5-card">
-                  <div className="svc-l5-card-head">
-                    <span className="svc-l5-icon"><ServiceIcon index={idx} /></span>
+        <div className="svc-l4-stack">
+          {servicesData.map((s, idx) => {
+            const isOpen = openAccordion === idx;
+            return (
+              <div key={s.id} className={`svc-l4-row ${isOpen ? "is-open" : ""}`}>
+                <button
+                  type="button"
+                  className="svc-l4-trigger"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenAccordion(isOpen ? -1 : idx)}
+                >
+                  <div className="svc-l4-left">
+                    <span className="svc-l4-num">{s.num}</span>
                     <div>
-                      <span className="svc-l5-num">Practice {s.num}</span>
-                      <h4>{s.title}</h4>
+                      <strong>{s.title}</strong>
+                      <small>{s.tagline}</small>
                     </div>
                   </div>
-                  <ul>
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* STYLE 6: Minimalist Editorial Index */}
-        {selectedLayout === 6 && (
-          <div className="svc-l6-index">
-            {servicesData.map((s) => (
-              <div key={s.id} className="svc-l6-row">
-                <div className="svc-l6-num">{s.num}</div>
-                <div className="svc-l6-title">
-                  <h3>{s.title}</h3>
-                  <p>{s.tagline}</p>
-                </div>
-                <ul className="svc-l6-list">
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* STYLE 7: Two-Pillar Strategic Split */}
-        {selectedLayout === 7 && (
-          <div className="svc-l7-pillars">
-            <div className="svc-l7-col svc-l7-col--light">
-              <div className="svc-l7-head">
-                <span>Pillar 01</span>
-                <h3>Advisory, Engineering, Cloud &amp; AI</h3>
-              </div>
-              <div className="svc-l7-group">
-                {servicesData.slice(0, 4).map((s) => (
-                  <div key={s.id} className="svc-l7-item">
-                    <h4>{s.num}. {s.title}</h4>
-                    <div className="svc-l7-tags">
+                  <div className="svc-l4-right">
+                    <span className="svc-l4-count">{s.items.length} services</span>
+                    <span className="svc-l4-chevron">{isOpen ? "−" : "+"}</span>
+                  </div>
+                </button>
+                {isOpen && (
+                  <div className="svc-l4-body">
+                    <ul>
                       {s.items.map((item) => (
-                        <span key={item}>{item}</span>
+                        <li key={item}>
+                          <span className="svc-check">✓</span>
+                          <span>{item}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
-                ))}
+                )}
               </div>
-            </div>
-
-            <div className="svc-l7-col svc-l7-col--navy">
-              <div className="svc-l7-head">
-                <span>Pillar 02</span>
-                <h3>Teams, Managed IT &amp; Implementation</h3>
-              </div>
-              <div className="svc-l7-group">
-                {servicesData.slice(4).map((s) => (
-                  <div key={s.id} className="svc-l7-item">
-                    <h4>{s.num}. {s.title}</h4>
-                    <div className="svc-l7-tags">
-                      {s.items.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
